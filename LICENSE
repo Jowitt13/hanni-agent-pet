@@ -22,7 +22,10 @@ SOFTWARE.
 
 ---
 Artwork Notice:
-The MIT License above applies to the source code, scripts, adapters, and tooling
-in this repository. Any bundled chibi character images under `assets/` are
-provided strictly for personal, fan-made, non-commercial use. You may remove or
-replace them with your own artwork using `tools/build_sprites.py`.
+The MIT License above applies strictly to the source code, scripts, adapters,
+and tooling in this repository. The bundled Chibi Hanni character artwork under
+`assets/` was created by @_bunnymate_ on X (https://x.com/_bunnymate_). All
+rights to the character artwork belong to the original creator; it is included
+solely for personal, fan-made, non-commercial use (and will be removed promptly
+upon the creator's request). You may also remove or replace it with your own
+artwork using `tools/build_sprites.py`.

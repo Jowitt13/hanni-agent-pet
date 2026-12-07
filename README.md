@@ -16,6 +16,10 @@
 
 <img src="assets/preview/hanni_preview.png" alt="Hanni Agent Pet 19-State Preview" width="820" />
 
+<br />
+
+<sub>Q 版 Hanni 形象原作：X（Twitter）博主 <a href="https://x.com/_bunnymate_"><code>@_bunnymate_</code></a></sub>
+
 </div>
 
 ---
@@ -221,8 +225,8 @@ hanni-agent-pet/
 
 ---
 
-## 协议与说明
+## 协议、致谢与说明
 
-- 本仓库的**源代码、脚本与适配器**采用 [MIT License](LICENSE) 开源。
-- `assets/` 中附带的 Q 版角色形象仅限**个人学习、粉丝同好交流与非商业用途**；如需公开商用或替换其他形象，请移除或使用 `tools/build_sprites.py` 替换为你拥有授权的图片。
+- **Q 版 Hanni 形象原作致谢**：本仓库 `assets/` 中使用的 Q 版 Hanni 形象由 X（Twitter）博主 [`@_bunnymate_`](https://x.com/_bunnymate_) 创作，版权归原作者所有，仅限**个人学习、粉丝同好交流与非商业用途**；如原作者不希望该形象在本仓库中收录，请联系我第一时间移除。如需公开商用或使用其他形象，请移除并用 `tools/build_sprites.py` 替换为你拥有授权的图片。
+- **代码协议**：本仓库的**源代码、脚本与适配器**采用 [MIT License](LICENSE) 开源。
 - Antigravity 原生替换适配器兼容 [eosglyph/agy-claude-studio](https://github.com/eosglyph/agy-claude-studio)（MIT License）的精灵图协议。

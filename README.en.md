@@ -12,6 +12,10 @@ Works as a standalone transparent floating desktop pet (**Windows / macOS / Linu
 
 <img src="assets/preview/hanni_demo.gif" alt="Hanni Agent Pet Animated Demo" width="820" />
 
+<br />
+
+<sub>Original Chibi Hanni artwork by <a href="https://x.com/_bunnymate_"><code>@_bunnymate_</code></a> on X (Twitter)</sub>
+
 </div>
 
 ---
@@ -71,6 +75,7 @@ python tools/build_sprites.py --sheet my_sheet.jpg --eye-preset none --auto-cuto
 
 ---
 
-## License
+## License & Credits
 
-Source code, scripts, and adapters are licensed under the [MIT License](LICENSE). Bundled chibi artwork under `assets/` is strictly for personal, fan-made, non-commercial use.
+- **Chibi Hanni Artwork Credit**: The bundled Chibi Hanni character artwork under `assets/` was created by [`@_bunnymate_`](https://x.com/_bunnymate_) on X (Twitter). All artwork rights belong to the original creator. Included strictly for personal, fan-made, non-commercial use; if the creator would like it removed, please reach out and it will be taken down promptly.
+- **Source Code License**: All code, scripts, and adapters in this repository are licensed under the [MIT License](LICENSE).
