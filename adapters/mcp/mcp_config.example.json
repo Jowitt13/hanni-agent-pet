@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hanni-pet": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/mcp/hanni-pet-mcp.mjs"],
+      "env": {
+        "HANNI_PET_PORT": "47621"
+      }
+    }
+  }
+}

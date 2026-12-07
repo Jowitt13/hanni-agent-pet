@@ -1,0 +1,55 @@
+{
+  "hooks": {
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" thinking --source gemini-cli"
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" --auto --source gemini-cli typing"
+          }
+        ]
+      }
+    ],
+    "PreCompress": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" compacting --source gemini-cli"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" notification --source gemini-cli"
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" happy --source gemini-cli --duration 4.5"
+          }
+        ]
+      }
+    ]
+  }
+}

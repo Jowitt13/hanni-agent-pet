@@ -1,0 +1,40 @@
+{
+  "hanni-agent-pet": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" thinking --source antigravity",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" building --source antigravity",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" typing --source antigravity",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" happy --source antigravity --duration 4.5",
+        "timeout": 5
+      }
+    ]
+  }
+}

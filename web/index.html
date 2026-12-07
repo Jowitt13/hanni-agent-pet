@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hanni Agent Pet · Web &amp; OBS Widget</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --card: #fffdf8;
+      --border: #e2d9c9;
+      --fg: #2b2420;
+      --muted: #6f645b;
+      --accent: #c96442;
+      --pill-bg: #f1ebe0;
+      --ink: #5a514b;
+    }
+    html[data-theme="dark"] {
+      --bg: #1b1d24;
+      --card: #242731;
+      --border: #363b4a;
+      --fg: #eef1f7;
+      --muted: #9aa3b5;
+      --accent: #e08363;
+      --pill-bg: #2e3240;
+      --ink: #dde3f0;
+    }
+    html[data-transparent="1"],
+    html[data-transparent="1"] body {
+      background: transparent !important;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .shell {
+      width: min(760px, 100%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+    }
+    html[data-controls="0"] body { padding: 8px; }
+    html[data-controls="0"] .shell {
+      width: auto;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+    }
+    html[data-controls="0"] .chrome { display: none !important; }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .badge.live { color: #2b8a57; border-color: rgba(43, 138, 87, 0.35); }
+    html[data-theme="dark"] .badge.live { color: #6ee7a8; }
+    .stage-wrap {
+      min-height: 220px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+    }
+    html[data-controls="0"] .stage-wrap {
+      min-height: 0;
+      padding: 0;
+      background: transparent;
+      border: none;
+    }
+    .hanni-pet-bubble {
+      margin-bottom: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      line-height: 1.2;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .states {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      font: inherit;
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: transform 80ms ease, border-color 120ms ease, background 120ms ease;
+    }
+    button:hover { border-color: var(--accent); }
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--pill-bg);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="header chrome">
+      <h1 class="title">Hanni Agent Pet</h1>
+      <span id="bridgeBadge" class="badge">Standalone Preview</span>
+    </header>
+
+    <section class="stage-wrap">
+      <div id="petMount"></div>
+    </section>
+
+    <div class="toolbar chrome">
+      <label>大小 <input id="scaleRange" type="range" min="0.6" max="2.2" step="0.1" value="1.2" /> <span id="scaleVal">1.2x</span></label>
+      <button id="themeBtn" type="button">切换浅/深色</button>
+      <button id="autoBtn" type="button">恢复自动</button>
+    </div>
+
+    <div id="stateButtons" class="states chrome"></div>
+
+    <p class="hint chrome">
+      互动：单击左右侧戳一戳 · 连点 4 下挠痒痒 · 按住拖动摇摆。<br />
+      OBS 透明挂件地址：<code>?transparent=1&amp;controls=0&amp;scale=1.5&amp;theme=dark</code>
+    </p>
+  </main>
+
+  <script src="pet-widget.js"></script>
+  <script>
+    (async () => {
+      const params = new URLSearchParams(location.search);
+      const isTransparent = params.get('transparent') === '1';
+      const hideControls = params.get('controls') === '0';
+      const initTheme = params.get('theme') || 'dark';
+      const initScale = Number(params.get('scale') || 1.2);
+      const spritesBase = params.get('sprites') || (location.pathname.includes('/web/') ? '../assets/sprites' : '/assets/sprites');
+      const bridgeBase = params.has('bridge') ? params.get('bridge') : '';
+
+      document.documentElement.dataset.theme = initTheme;
+      if (isTransparent) document.documentElement.dataset.transparent = '1';
+      if (hideControls) document.documentElement.dataset.controls = '0';
+
+      const inkForTheme = (t) => (t === 'dark' ? '#dde3f0' : '#5a514b');
+      const badge = document.getElementById('bridgeBadge');
+      const btnsEl = document.getElementById('stateButtons');
+      const btnMap = new Map();
+
+      const widget = new HanniPetWidget(document.getElementById('petMount'), {
+        spritesBase,
+        bridgeBase,
+        scale: initScale,
+        inkColor: inkForTheme(initTheme),
+        onStateChange(key, connected) {
+          badge.textContent = connected ? `Live Bridge · ${key}` : `Preview · ${key}`;
+          badge.classList.toggle('live', connected);
+          for (const [k, b] of btnMap) b.classList.toggle('active', k === key);
+        },
+      });
+
+      const manifest = await widget.init();
+      const range = document.getElementById('scaleRange');
+      const scaleVal = document.getElementById('scaleVal');
+      range.value = String(initScale);
+      scaleVal.textContent = `${initScale.toFixed(1)}x`;
+      range.addEventListener('input', () => {
+        const v = Number(range.value);
+        scaleVal.textContent = `${v.toFixed(1)}x`;
+        widget.setScale(v);
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        widget.setInkColor(inkForTheme(next));
+      });
+      document.getElementById('autoBtn').addEventListener('click', () => widget.setManualState(null));
+
+      for (const key of Object.keys(manifest.states)) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = key;
+        if (key === 'idle') b.classList.add('active');
+        b.addEventListener('click', () => widget.setManualState(key));
+        btnsEl.appendChild(b);
+        btnMap.set(key, b);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+{
+  "name": "hanni-chibi",
+  "version": "1.0.0",
+  "frameMs": 80,
+  "columns": 8,
+  "logicalBox": [
+    12,
+    0,
+    38,
+    36
+  ],
+  "logicalGutter": 1,
+  "scale": 4,
+  "innerWidth": 152,
+  "innerHeight": 144,
+  "cellWidth": 160,
+  "cellHeight": 152,
+  "gutterPx": 4,
+  "states": {
+    "idle": {
+      "frames": 24,
+      "still": 0,
+      "rows": 3,
+      "body": "idle_body.png",
+      "ink": "idle_ink.png"
+    },
+    "idle-look": {
+      "frames": 26,
+      "still": 0,
+      "rows": 4,
+      "body": "idle-look_body.png",
+      "ink": "idle-look_ink.png"
+    },
+    "idle-wave": {
+      "frames": 16,
+      "still": 0,
+      "rows": 2,
+      "body": "idle-wave_body.png",
+      "ink": "idle-wave_ink.png"
+    },
+    "idle-laptop": {
+      "frames": 28,
+      "still": 0,
+      "rows": 4,
+      "body": "idle-laptop_body.png",
+      "ink": "idle-laptop_ink.png"
+    },
+    "thinking": {
+      "frames": 24,
+      "still": 0,
+      "rows": 3,
+      "body": "thinking_body.png",
+      "ink": "thinking_ink.png"
+    },
+    "typing": {
+      "frames": 12,
+      "still": 0,
+      "rows": 2,
+      "body": "typing_body.png",
+      "ink": "typing_ink.png"
+    },
+    "music": {
+      "frames": 16,
+      "still": 0,
+      "rows": 2,
+      "body": "music_body.png",
+      "ink": "music_ink.png"
+    },
+    "conducting": {
+      "frames": 20,
+      "still": 0,
+      "rows": 3,
+      "body": "conducting_body.png",
+      "ink": "conducting_ink.png"
+    },
+    "building": {
+      "frames": 12,
+      "still": 0,
+      "rows": 2,
+      "body": "building_body.png",
+      "ink": "building_ink.png"
+    },
+    "error": {
+      "frames": 16,
+      "still": 2,
+      "rows": 2,
+      "body": "error_body.png",
+      "ink": "error_ink.png"
+    },
+    "happy": {
+      "frames": 24,
+      "still": 4,
+      "rows": 3,
+      "body": "happy_body.png",
+      "ink": "happy_ink.png"
+    },
+    "notification": {
+      "frames": 16,
+      "still": 0,
+      "rows": 2,
+      "body": "notification_body.png",
+      "ink": "notification_ink.png"
+    },
+    "compacting": {
+      "frames": 20,
+      "still": 3,
+      "rows": 3,
+      "body": "compacting_body.png",
+      "ink": "compacting_ink.png"
+    },
+    "sleeping": {
+      "frames": 24,
+      "still": 0,
+      "rows": 3,
+      "body": "sleeping_body.png",
+      "ink": "sleeping_ink.png"
+    },
+    "waking": {
+      "frames": 14,
+      "still": 0,
+      "rows": 2,
+      "body": "waking_body.png",
+      "ink": "waking_ink.png"
+    },
+    "poke-left": {
+      "frames": 10,
+      "still": 0,
+      "rows": 2,
+      "body": "poke-left_body.png",
+      "ink": "poke-left_ink.png"
+    },
+    "poke-right": {
+      "frames": 10,
+      "still": 0,
+      "rows": 2,
+      "body": "poke-right_body.png",
+      "ink": "poke-right_ink.png"
+    },
+    "tickle": {
+      "frames": 16,
+      "still": 0,
+      "rows": 2,
+      "body": "tickle_body.png",
+      "ink": "tickle_ink.png"
+    },
+    "drag": {
+      "frames": 12,
+      "still": 0,
+      "rows": 2,
+      "body": "drag_body.png",
+      "ink": "drag_ink.png"
+    }
+  }
+}

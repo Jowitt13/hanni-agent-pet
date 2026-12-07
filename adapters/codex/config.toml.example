@@ -1,0 +1,12 @@
+# Add this to ~/.codex/config.toml (replace with your real absolute path).
+# Codex CLI triggers `notify` with a JSON event payload as the trailing argument
+# (e.g. {"type": "agent-turn-complete"}) -> Hanni jumps happily when a turn finishes!
+# For full live tool/state updates inside Codex, also configure the MCP server in adapters/mcp/.
+
+notify = [
+  "python",
+  "/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py",
+  "--auto",
+  "--source",
+  "codex"
+]

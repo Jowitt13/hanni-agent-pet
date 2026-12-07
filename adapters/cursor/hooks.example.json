@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" thinking --source cursor"
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" building --source cursor"
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" typing --source cursor"
+      }
+    ],
+    "stop": [
+      {
+        "command": "python \"/ABSOLUTE/PATH/TO/hanni-agent-pet/adapters/common/notify_pet.py\" happy --source cursor --duration 4.5"
+      }
+    ]
+  }
+}
